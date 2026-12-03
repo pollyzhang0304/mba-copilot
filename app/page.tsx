@@ -1,6 +1,7 @@
 'use client';
 
 import {
+  ArrowUpRight,
   ChevronDown,
   ChevronRight,
   FileText,
@@ -724,9 +725,9 @@ export default function Home() {
 
   return (
     <PasswordGate>
-      <div className="flex flex-col h-screen">
+      <div className="flex flex-col h-dvh">
         {diagnostics && !diagnostics.ok && <SetupDiagnostics result={diagnostics} />}
-        <div className="flex flex-1 min-h-0 bg-slate-50">
+        <div className="flex flex-1 min-h-0 bg-[#f5f7f8]">
         {/* Error Banner */}
         {error && (
           <div className="fixed top-0 left-0 right-0 z-50 bg-red-500 text-white px-4 py-2 text-center text-sm">
@@ -748,15 +749,15 @@ export default function Home() {
 
         {/* Sidebar */}
         <aside
-          className="bg-white border-r border-slate-200 flex flex-col overflow-hidden flex-shrink-0 relative"
+          className="bg-white border-r border-slate-200 flex flex-col overflow-hidden flex-shrink-0 relative max-w-[80vw]"
           style={{
             width: sidebarOpen ? `${sidebarWidth}px` : '0px',
             transition: isResizing ? 'none' : 'width 0.3s'
           }}
         >
-          <div className="p-4 border-b border-slate-200">
+          <div className="p-5 border-b border-slate-200">
             <div className="flex items-center justify-between mb-4">
-              <h2 className="font-semibold text-slate-800">Documents</h2>
+              <div><p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-columbia-600 mb-1">Your library</p><h2 className="font-semibold text-slate-800">Course materials</h2></div>
               <button
                 onClick={() => setSidebarOpen(false)}
                 className="p-1 hover:bg-slate-100 rounded lg:hidden"
@@ -768,14 +769,14 @@ export default function Home() {
             {/* Upload Area */}
             <div
               {...getRootProps()}
-              className={`border-2 border-dashed rounded-lg p-4 text-center cursor-pointer transition-colors
-                ${isDragActive ? 'border-columbia-500 bg-columbia-50' : 'border-slate-300 hover:border-columbia-400 hover:bg-slate-50'}
+              className={`border border-dashed rounded-2xl p-5 text-center cursor-pointer transition-colors
+                ${isDragActive ? 'border-columbia-500 bg-columbia-50' : 'border-columbia-200 bg-columbia-50/50 hover:border-columbia-600 hover:bg-columbia-50'}
                 ${uploadsOff ? 'opacity-50 cursor-not-allowed' : ''}`}
             >
               <input {...getInputProps()} />
               <Upload className="w-6 h-6 mx-auto mb-2 text-slate-400" />
               <p className="text-sm text-slate-600">
-                {isDragActive ? 'Drop files here' : 'Drag & drop files'}
+                {isDragActive ? 'Drop files here' : 'Drop files or click to upload'}
               </p>
               <p className="text-xs text-slate-400 mt-1">PDF, DOCX, PPTX, TXT, MD, CSV</p>
             </div>
@@ -844,7 +845,7 @@ export default function Home() {
               onMouseDown={handleMouseDown}
               className="absolute top-0 right-0 w-1 h-full cursor-col-resize hover:bg-columbia-400 transition-colors group"
               style={{
-                backgroundColor: isResizing ? '#93c5fd' : 'transparent'
+                backgroundColor: isResizing ? '#5eead4' : 'transparent'
               }}
             >
               <div className="absolute top-0 right-0 w-1 h-full group-hover:w-1 group-hover:bg-columbia-500" />
@@ -855,18 +856,18 @@ export default function Home() {
         {/* Main Chat Area */}
         <main className="flex-1 flex flex-col min-w-0">
           {/* Header */}
-          <header className="bg-white border-b border-slate-200 px-4 sm:px-6 py-4 flex items-center gap-4">
+          <header className="bg-slate-900 border-b border-slate-800 px-3 sm:px-6 py-4 flex items-center gap-2 sm:gap-4">
             <button
               onClick={() => setSidebarOpen(!sidebarOpen)}
-              className="p-2 hover:bg-slate-100 rounded-lg transition-colors"
+              className="p-2 hover:bg-white/10 rounded-xl transition-colors"
               title={sidebarOpen ? 'Close sidebar' : 'Open sidebar'}
             >
-              <Menu className="w-5 h-5 text-slate-600" />
+              <Menu className="w-5 h-5 text-slate-200" />
             </button>
             <div className="flex-1">
-              <h1 className="text-xl font-semibold text-slate-800">MBA Copilot</h1>
+              <h1 className="text-lg sm:text-xl font-semibold tracking-tight text-white">MBA Copilot</h1>
               <div className="flex items-center gap-3">
-                <p className="text-sm text-slate-500 hidden sm:block">
+                <p className="text-xs text-slate-300 hidden sm:block">
                   Searching {searchScope}
                 </p>
                 {messages.length > 0 && (
@@ -901,29 +902,29 @@ export default function Home() {
             </div>
             <button
               onClick={handleNewChat}
-              className="p-2 hover:bg-slate-100 rounded-lg transition-colors"
+              className="p-2 hover:bg-white/10 rounded-xl transition-colors"
               title="New Chat"
             >
-              <MessageSquarePlus className="w-5 h-5 text-slate-600" />
+              <MessageSquarePlus className="w-5 h-5 text-slate-200" />
             </button>
             <button
               onClick={() => setSettingsOpen(true)}
-              className="p-2 hover:bg-slate-100 rounded-lg transition-colors"
+              className="p-2 hover:bg-white/10 rounded-xl transition-colors"
               title="Settings"
             >
-              <Settings className="w-5 h-5 text-slate-600" />
+              <Settings className="w-5 h-5 text-slate-200" />
             </button>
           </header>
 
           {/* Messages */}
           <div className="flex-1 overflow-y-auto p-4 sm:p-6">
             {messages.length === 0 ? (
-              <div className="max-w-2xl mx-auto text-center py-8 sm:py-12">
-                <Sparkles className="w-12 h-12 mx-auto mb-4 text-columbia-500" />
-                <h2 className="text-2xl font-semibold text-slate-800 mb-2">
-                  Welcome to MBA Copilot
+              <div className="max-w-2xl mx-auto py-8 sm:py-16">
+                <div className="inline-flex items-center gap-2 rounded-full border border-columbia-200 bg-columbia-50 px-3 py-1.5 text-xs font-medium text-columbia-700 mb-6"><Sparkles className="w-4 h-4" />Your personal study space</div>
+                <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight leading-tight text-slate-900 mb-4">
+                  Make room for your next big idea.
                 </h2>
-                <p className="text-slate-600 mb-8">
+                <p className="text-base leading-relaxed text-slate-500 mb-8 max-w-xl">
                   Upload your course materials and ask questions. I&apos;ll help you understand
                   concepts, summarize readings, and prepare for discussions.
                 </p>
@@ -932,8 +933,9 @@ export default function Home() {
                     <button
                       key={i}
                       onClick={() => setInput(q)}
-                      className="p-3 text-left text-sm text-slate-600 bg-white border border-slate-200 rounded-lg hover:border-columbia-400 hover:bg-columbia-50 transition-colors"
+                      className="group p-5 text-left text-sm leading-relaxed text-slate-600 bg-white border border-slate-200 rounded-2xl shadow-sm hover:border-columbia-600 hover:bg-columbia-50 transition-colors"
                     >
+                      <span className="flex items-center justify-between mb-3 text-columbia-700"><span className="text-xs font-semibold uppercase tracking-wider">{['Explore concepts', 'Summarize readings', 'Unpack frameworks', 'Apply your learning'][i]}</span><ArrowUpRight className="w-4 h-4" /></span>
                       {q}
                     </button>
                   ))}
@@ -1029,7 +1031,7 @@ export default function Home() {
           </div>
 
           {/* Input */}
-          <div className="border-t border-slate-200 bg-white p-4">
+          <div className="border-t border-slate-200 bg-white/90 p-3 sm:p-5">
             <form onSubmit={handleSubmit} className="max-w-3xl mx-auto flex gap-3">
               <input
                 type="text"
@@ -1044,7 +1046,8 @@ export default function Home() {
                         ? 'No documents ticked: tick one in the sidebar to search it...'
                         : `Ask about ${searchScope}...`
                 }
-                className="flex-1 px-4 py-3 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-columbia-500 focus:border-transparent transition-shadow"
+                aria-label="Ask about your course materials"
+                className="min-w-0 flex-1 bg-slate-50 px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-columbia-500 focus:border-transparent transition-shadow"
                 disabled={isLoading}
               />
               <button

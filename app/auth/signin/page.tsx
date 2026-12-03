@@ -39,10 +39,10 @@ export default function SignInPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-slate-50 p-4">
-      <div className="bg-white rounded-2xl shadow-lg p-8 w-full max-w-md">
+    <div className="min-h-screen flex items-center justify-center bg-slate-900 p-4">
+      <div className="bg-white rounded-3xl border border-slate-200 shadow-xl p-8 w-full max-w-md">
         <div className="flex justify-center mb-6">
-          <div className="w-16 h-16 bg-columbia-100 rounded-full flex items-center justify-center">
+          <div className="w-16 h-16 bg-columbia-100 rounded-2xl flex items-center justify-center">
             <Lock className="w-8 h-8 text-columbia-600" />
           </div>
         </div>
@@ -51,18 +51,20 @@ export default function SignInPage() {
           Welcome to MBA Copilot
         </h1>
         <p className="text-slate-500 text-center mb-6">
-          Sign in to continue
+          Your course materials. A clearer perspective.
         </p>
 
         <form onSubmit={handleSubmit}>
           <div className="space-y-4">
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1">
+              <label htmlFor="password" className="block text-sm font-medium text-slate-700 mb-1">
                 Password
               </label>
               <div className="relative">
                 <input
+                  id="password"
                   type="password"
+                  autoComplete="current-password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   className="w-full px-4 py-3 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-columbia-500 focus:border-transparent pl-11"
